@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "bunVersion": "1.x",
+  "redirects": [{ "source": "/", "destination": "https://github.com/hackclub/newman", "permanent": false }],
   "crons": [{ "path": "/api/cron", "schedule": "*/10 * * * *" }],
   "rewrites": [
     { "source": "/badge/:kind", "destination": "/api/badge?kind=:kind" },

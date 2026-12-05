@@ -6,6 +6,10 @@
 
 It runs on [Vercel Functions](https://vercel.com/docs/functions) with [Resend](https://resend.com/home) for inbound mail and a private [Vercel Blob store](https://vercel.com/storage/blob) for easy state handlings!
 
+## Bans
+
+Admins (the Slack IDs in `ADMIN_USERS`) can DM Newman `ban @someone` to stop them from getting addresses and burn the ones they have, or `ban example.com` to drop all mail from that sender domain and its subdomains. `unban` undoes either one, and `bans` lists everything.
+
 ## Running it yourself
 
 This project is highly specialized to run for Hack Club so running this yourself will likely have little use to you. If you still want to, figure it out urself lol im not writing a guide for this.

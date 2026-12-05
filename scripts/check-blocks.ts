@@ -1,5 +1,5 @@
 import type { Address, Mail } from "../lib/store"
-import { addressMessage, addressModal, linkModal, expiredNotice, headersModal, homeView, inboxModal, mailMessage, newAddressModal, readModal } from "../lib/views"
+import { addressMessage, addressModal, bannedModal, linkModal, expiredNotice, headersModal, homeView, inboxModal, mailMessage, newAddressModal, readModal } from "../lib/views"
 
 const now = Date.now()
 const base: Address = { id: "x7k2pq", owner: "U0123ABCD", channel: "C0123ABCD", root: "1733350000.000100", label: "steam signup", createdAt: now, expiresAt: now + 864e5, status: "active", count: 2, mails: [2, 1] }
@@ -38,6 +38,7 @@ const cases: [string, "blocks" | "view", unknown][] = [
   ["headers modal empty", "view", headersModal({ ...mail, auth: {} }, null)],
   ["inbox modal", "view", inboxModal(base, [mail, { ...mail, ref: "x7k2pq/2", n: 2 }])],
   ["inbox modal empty", "view", inboxModal(base, [])],
+  ["banned modal", "view", bannedModal()],
   ["new address modal", "view", newAddressModal()],
   ["home", "view", homeView([base, { ...base, id: "aaaaaa", status: "expired" }, { ...base, id: "bbbbbb", status: "burned" }], [mail, { ...mail, ref: "x7k2pq/2", n: 2, subject: "" }])],
   ["home empty", "view", homeView([], [])],

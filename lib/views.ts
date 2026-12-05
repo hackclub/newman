@@ -261,6 +261,15 @@ export function inboxModal(a: Address, mails: Mail[]) {
   return { type: "modal", title: pt("Inbox"), close: pt("Close"), blocks }
 }
 
+export function bannedModal() {
+  return {
+    type: "modal",
+    title: pt("No mail for you"),
+    close: pt("Close"),
+    blocks: [{ type: "section", text: md("You've been banned from Newman, so I won't hand you any more addresses.") }],
+  }
+}
+
 export function newAddressModal() {
   return {
     type: "modal",

@@ -19,6 +19,8 @@ export type Address = {
   mails: number[]
 }
 
+export type BanKind = "users" | "domains"
+
 export type Attachment = { id: string; name: string; size: number; type: string }
 
 export type Mail = {
@@ -46,6 +48,7 @@ const path = {
   active: (id = "") => `active/${id}`,
   purge: (id = "") => `purge/${id}`,
   seen: (id = "") => `seen/${id}`,
+  ban: (kind: BanKind, key = "") => `bans/${kind}/${key}`,
 }
 
 const opts = { access: "private" as const, addRandomSuffix: false, contentType: "application/json" }
@@ -181,3 +184,8 @@ const countSince = async (prefix: string, since: number) => (await listAll(prefi
 
 export const addressesSince = (since: number) => countSince("owners/", since)
 export const mailSince = (since: number) => countSince("mail/", since)
+
+export const ban = (kind: BanKind, key: string, by: string) => write(path.ban(kind, key), { by, at: Date.now() })
+export const unban = (kind: BanKind, key: string) => del(path.ban(kind, key))
+export const bans = (kind: BanKind) => idsUnder(path.ban(kind))
+export const isBanned = async (kind: BanKind, key: string) => !!(await read(path.ban(kind, key)))

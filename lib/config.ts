@@ -11,6 +11,7 @@ export const config = {
   lifetimeMs: 24 * 60 * 60 * 1000,
   purgeAfterS: 7 * 24 * 60 * 60,
   inboxSize: 50,
+  admins: (process.env.ADMIN_USERS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
 }
 
 export const addressOf = (id: string) => `${id}@${config.domain}`

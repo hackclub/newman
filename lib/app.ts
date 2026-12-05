@@ -78,7 +78,25 @@ export async function sweep() {
   return { expired, purged: await store.purgeExpired(now) }
 }
 
-type Received = { email_id: string; to: string[]; cc?: string[]; received_for?: string[] }
+export async function banUser(user: string, by: string) {
+  await store.ban("users", user, by)
+  const live = (await store.userAddresses(user, 1000)).filter((a) => a.status !== "burned")
+  for (const a of live) await burn(a.id, "You've been banned from Newman")
+  return live.length
+}
+
+export function senderDomain(from: string) {
+  const address = from.match(/<([^<>]+)>\s*$/)?.[1] ?? from
+  return address.slice(address.lastIndexOf("@") + 1).trim().toLowerCase() || undefined
+}
+
+async function blockedSender(from: string) {
+  const domain = senderDomain(from)
+  if (!domain) return false
+  return (await store.bans("domains")).some((d) => domain === d || domain.endsWith(`.${d}`))
+}
+
+type Received = { email_id: string; from: string; to: string[]; cc?: string[]; received_for?: string[] }
 
 export async function deliver(event: Received) {
   const suffix = `@${config.domain}`.toLowerCase()
@@ -87,6 +105,7 @@ export async function deliver(event: Received) {
 
   const targets = (await Promise.all(ids.map(store.getAddress))).filter((a): a is Address => a?.status === "active")
   if (!targets.length) return 0
+  if (await blockedSender(event.from)) return 0
 
   const { data: email, error } = await resend().emails.receiving.get(event.email_id)
   if (!email) throw new Error(`resend get ${event.email_id}: ${error?.message}`)

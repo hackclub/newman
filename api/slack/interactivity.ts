@@ -1,9 +1,9 @@
 import { config } from "../../lib/config"
 import { burn, extend, fetchEmail, newAddress, publishHome, refreshCard } from "../../lib/app"
 import { slack, verifySlack } from "../../lib/slack"
-import { addressByRoot, deleteMail, getAddress, getMail, inbox } from "../../lib/store"
+import { addressByRoot, deleteMail, getAddress, getMail, inbox, isBanned } from "../../lib/store"
 import type { Address } from "../../lib/store"
-import { addressModal, headersModal, inboxModal, linkModal, newAddressModal, readModal } from "../../lib/views"
+import { addressModal, bannedModal, headersModal, inboxModal, linkModal, newAddressModal, readModal } from "../../lib/views"
 
 type Action = { action_id: string; value?: string; selected_option?: { value: string } }
 
@@ -52,7 +52,7 @@ async function onAction(p: Payload, action: Action) {
   const id = action.action_id
   const value = action.selected_option?.value ?? action.value ?? ""
 
-  if (id === "new_address") return openView(p, newAddressModal())
+  if (id === "new_address") return openView(p, (await isBanned("users", p.user.id)) ? bannedModal() : newAddressModal())
 
   if (id === "extend" || id === "burn") {
     const a = await addressFor(p, value)
@@ -87,7 +87,7 @@ async function onAction(p: Payload, action: Action) {
 }
 
 async function onSubmit(p: Payload) {
-  if (p.view?.callback_id !== "new_address") return
+  if (p.view?.callback_id !== "new_address" || (await isBanned("users", p.user.id))) return
   const values = p.view.state?.values ?? {}
   const label = values.label?.value?.value?.trim() || undefined
   const dm = values.where?.value?.selected_option?.value !== "channel"
