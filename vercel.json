@@ -3,6 +3,7 @@
   "bunVersion": "1.x",
   "crons": [{ "path": "/api/cron", "schedule": "*/10 * * * *" }],
   "rewrites": [
+    { "source": "/badge/:kind", "destination": "/api/badge?kind=:kind" },
     { "source": "/:addr([a-z0-9]{6})/:n(\\d+)/a/:a", "destination": "/api/m?addr=:addr&n=:n&a=:a" },
     { "source": "/:addr([a-z0-9]{6})/:n(\\d+)/raw", "destination": "/api/m?addr=:addr&n=:n&raw=1" },
     { "source": "/:addr([a-z0-9]{6})/:n(\\d+)", "destination": "/api/m?addr=:addr&n=:n" }

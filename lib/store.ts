@@ -176,3 +176,8 @@ export async function deleteMail(m: Mail) {
 
 export const claimWebhook = (emailId: string) => create(path.seen(emailId), 1)
 export const releaseWebhook = (emailId: string) => del(path.seen(emailId))
+
+const countSince = async (prefix: string, since: number) => (await listAll(prefix)).filter((b) => b.uploadedAt.getTime() >= since).length
+
+export const addressesSince = (since: number) => countSince("owners/", since)
+export const mailSince = (since: number) => countSince("mail/", since)
