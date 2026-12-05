@@ -1,0 +1,6 @@
+node_modules
+.env*
+!.env.example
+.vercel
+.slack/cache
+.slack/apps.dev.json
