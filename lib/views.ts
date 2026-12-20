@@ -170,7 +170,7 @@ export function mailMessage(m: Mail, body: string, a: Address): Block[] {
 }
 
 export function mailFallback(m: Mail, a: Address) {
-  return `mail call${sealed(a) ? "" : ` for ${addressOf(m.address)}`} from ${seal(m.fromName ?? m.from, a)}: ${seal(m.subject, a) || "(no subject)"}`
+  return `mail call${sealed(a) ? "" : ` for ${addressOf(m.address)}`} from ${defang(escape(seal(m.fromName ?? m.from, a)))}: ${defang(escape(seal(m.subject, a))) || "(no subject)"}`
 }
 
 export function linkModal(m: Mail) {
