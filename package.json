@@ -7,16 +7,15 @@
     "check:blocks": "bun scripts/check-blocks.ts"
   },
   "dependencies": {
-    "@slack/web-api": "^8.6.0",
-    "@vercel/blob": "^2.9.0",
-    "@vercel/functions": "^3.12.1",
-    "resend": "^6.42.0",
+    "@slack/web-api": "^8.10.0",
+    "@vercel/blob": "^3.0.0",
+    "resend": "^6.50.0",
     "turndown": "^7.2.5"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/turndown": "^5.0.6",
-    "tsrs": "7.1.0-beta.tsrs9",
-    "typescript": "^7.0.2"
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.2"
   }
 }
