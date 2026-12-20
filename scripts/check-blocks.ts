@@ -6,6 +6,7 @@ const base: Address = { id: "x7k2pq", owner: "U0123ABCD", channel: "C0123ABCD", 
 const dm: Address = { ...base, channel: "D0123ABCD" }
 const mail: Mail = {
   ref: "x7k2pq/1",
+  key: "k".repeat(32),
   n: 1,
   resendId: "4ef9a417-02e9-4d39-ad75-9611e0fcc33c",
   address: base.id,

@@ -15,4 +15,4 @@ export const config = {
 }
 
 export const addressOf = (id: string) => `${id}@${config.domain}`
-export const mailUrl = (ref: string, extra = "") => `${config.appUrl}/${ref}${extra}`
+export const mailUrl = (m: { ref: string; key?: string }, extra = "") => `${config.appUrl}/${m.ref}/${m.key}${extra}`

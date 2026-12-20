@@ -135,7 +135,7 @@ export async function deliver(event: Received) {
       x.expiresAt = Date.now() + config.lifetimeMs
     })
     if (!a) continue
-    const m: Mail = { ...shared, ref: `${a.id}/${n}`, n, address: a.id }
+    const m: Mail = { ...shared, ref: `${a.id}/${n}`, key: store.randomId(32), n, address: a.id }
     const posted = await slack.chat.postMessage({ channel: a.channel, thread_ts: a.root, text: mailFallback(m, a), blocks: mailMessage(m, body, a), ...quiet })
     m.ts = posted.ts
     await store.saveMail(m)

@@ -25,6 +25,7 @@ export type Attachment = { id: string; name: string; size: number; type: string 
 
 export type Mail = {
   ref: string
+  key?: string
   n: number
   resendId: string
   address: string

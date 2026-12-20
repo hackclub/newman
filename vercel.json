@@ -5,8 +5,8 @@
   "crons": [{ "path": "/api/cron", "schedule": "*/10 * * * *" }],
   "rewrites": [
     { "source": "/badge/:kind", "destination": "/api/badge?kind=:kind" },
-    { "source": "/:addr([a-z0-9]{6})/:n(\\d+)/a/:a", "destination": "/api/m?addr=:addr&n=:n&a=:a" },
-    { "source": "/:addr([a-z0-9]{6})/:n(\\d+)/raw", "destination": "/api/m?addr=:addr&n=:n&raw=1" },
-    { "source": "/:addr([a-z0-9]{6})/:n(\\d+)", "destination": "/api/m?addr=:addr&n=:n" }
+    { "source": "/:addr([a-z0-9]{6})/:n(\\d+)/:k([a-z0-9]{32})/a/:a", "destination": "/api/m?addr=:addr&n=:n&k=:k&a=:a" },
+    { "source": "/:addr([a-z0-9]{6})/:n(\\d+)/:k([a-z0-9]{32})/raw", "destination": "/api/m?addr=:addr&n=:n&k=:k&raw=1" },
+    { "source": "/:addr([a-z0-9]{6})/:n(\\d+)/:k([a-z0-9]{32})", "destination": "/api/m?addr=:addr&n=:n&k=:k" }
   ]
 }

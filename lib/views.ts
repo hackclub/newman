@@ -120,7 +120,7 @@ function attachmentRow(m: Mail, i: number, download: boolean) {
   return {
     type: "section",
     text: md(`:paperclip: *${escape(clip(a.name, 200))}*\n${formatSize(a.size)} · ${escape(a.type)}`),
-    ...(download ? { accessory: button("Download", `download_${i}`, { url: mailUrl(m.ref, `/a/${a.id}`) }) } : {}),
+    ...(download ? { accessory: button("Download", `download_${i}`, { url: mailUrl(m, `/a/${a.id}`) }) } : {}),
   }
 }
 
@@ -155,7 +155,7 @@ export function mailMessage(m: Mail, body: string, a: Address): Block[] {
   const actions: Record<string, unknown>[] = []
   if (m.link) actions.push(button("Open Verification Link", sealed(a) ? "show_link" : "open_link", { ...(sealed(a) ? { value: n } : { url: m.link }), style: "primary", ...mine }))
   actions.push(button("Read in Slack", "read_mail", { value: n, ...mine }))
-  if (!sealed(a)) actions.push(button("View in Browser", "view_browser", { url: mailUrl(m.ref), ...mine }))
+  if (!sealed(a)) actions.push(button("View in Browser", "view_browser", { url: mailUrl(m), ...mine }))
   actions.push(
     button("Delete", "delete_mail", {
       value: n,
@@ -214,9 +214,9 @@ export function readModal(m: Mail, body: string, headers: Record<string, string>
   blocks.push({ type: "markdown", text: bodyText(body, 10000) })
   m.attachments.slice(0, 20).forEach((_, i) => blocks.push(attachmentRow(m, i, true)))
   const actions: Record<string, unknown>[] = [
-    button("View in Browser", "view_browser", { url: mailUrl(m.ref) }),
+    button("View in Browser", "view_browser", { url: mailUrl(m) }),
     button("Headers", "mail_headers", { value: m.ref }),
-    button("Original .eml", "download_raw", { url: mailUrl(m.ref, "/raw") }),
+    button("Original .eml", "download_raw", { url: mailUrl(m, "/raw") }),
   ]
   if (m.link) actions.unshift(button("Open Verification Link", "open_link", { url: m.link }))
   blocks.push({ type: "actions", elements: actions })
